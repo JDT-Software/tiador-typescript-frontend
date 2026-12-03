@@ -1,46 +1,31 @@
 import Image from "next/image";
 import { SERVICES } from "@/lib/data";
+import { SectionHead } from "./SectionHead";
 
+/** Editorial index: one hairline row per service, title | text | photo. */
 export function Services() {
   return (
-    <section id="services" className="section" aria-labelledby="services-title">
+    <section id="services" className="section field-paper" aria-labelledby="services-title">
       <div className="container">
-        <div className="section-head">
-          <p className="section-eyebrow">What we do</p>
-          <h2 id="services-title" className="section-title">
-            Drilling, testing and everything after
-          </h2>
-          <p className="section-lead">From the first survey to the pump on top, one team handles the whole borehole.</p>
-        </div>
+        <SectionHead
+          id="services-title"
+          title="Drilling, testing and everything after"
+          lead="From the first survey to the pump on top, one team handles the whole borehole."
+        />
 
-        <ul className="services-grid" data-reveal-group>
-          {SERVICES.map((service, i) => {
-            const featured = i === 0;
-            const ServiceIcon = service.icon;
-            return (
-              <li
-                key={service.slug}
-                className={featured ? "service-card service-card--featured" : "service-card"}
-                data-reveal-item
-              >
-                <div className="service-card__photo">
-                  <Image
-                    src={service.image}
-                    alt=""
-                    fill
-                    sizes={featured ? "(max-width: 600px) 90vw, 760px" : "(max-width: 600px) 90vw, 380px"}
-                  />
-                </div>
-                <div className="service-card__body">
-                  <span className="service-card__icon" aria-hidden="true">
-                    <ServiceIcon size={22} weight="bold" />
-                  </span>
-                  <h3 className="service-card__title">{service.title}</h3>
-                  <p className="service-card__text">{service.description}</p>
-                </div>
-              </li>
-            );
-          })}
+        <ul className="service-list" data-reveal-group>
+          {SERVICES.map((service) => (
+            <li key={service.slug} className="service-row" data-reveal-item>
+              <h3 className="service-row__title">{service.title}</h3>
+              <p className="service-row__text">{service.description}</p>
+              {/* Greyscale at rest; the colour copy cross-fades in on hover
+                  (opacity only). Same src and sizes, so it is one download. */}
+              <span className="service-row__img">
+                <Image className="is-grey" src={service.image} alt="" fill sizes="(max-width: 760px) 40vw, 200px" />
+                <Image className="is-colour" src={service.image} alt="" fill sizes="(max-width: 760px) 40vw, 200px" />
+              </span>
+            </li>
+          ))}
         </ul>
       </div>
     </section>

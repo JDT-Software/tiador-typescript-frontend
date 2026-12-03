@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { X } from "@phosphor-icons/react";
 import type { GalleryImage } from "@/lib/data";
+import { IconButton } from "./IconButton";
+import { SectionHead } from "./SectionHead";
 
 /**
  * Photo grid with a lightbox. The lightbox is a native <dialog>, which gives
@@ -19,21 +21,25 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
   }
 
   return (
-    <section id="gallery" className="section" aria-labelledby="gallery-title">
+    <section id="gallery" className="section field-paper" aria-labelledby="gallery-title">
       <div className="container">
-        <div className="section-head">
-          <p className="section-eyebrow">Gallery</p>
-          <h2 id="gallery-title" className="section-title">
-            Recent work
-          </h2>
-        </div>
+        <SectionHead id="gallery-title" title="Recent work" />
 
-        <ul className="gallery-grid" data-reveal-group>
+        <ul className="gallery-grid">
           {images.map((image) => (
-            <li key={image.src} data-reveal-item>
-              <button type="button" className="gallery-item" onClick={() => open(image)} aria-label={`View larger: ${image.alt}`}>
-                <Image src={image.src} alt="" fill sizes="(max-width: 480px) 90vw, (max-width: 760px) 45vw, 380px" />
+            <li key={image.src} className="gallery-cell">
+              <button
+                type="button"
+                className="gallery-item"
+                onClick={() => open(image)}
+                aria-label={`View larger: ${image.alt}`}
+                data-reveal-img
+              >
+                <Image src={image.src} alt="" fill sizes="(max-width: 760px) 90vw, 50vw" />
               </button>
+              <p className="gallery-caption rule-top">
+                <span>{image.alt}</span>
+              </p>
             </li>
           ))}
         </ul>
@@ -49,18 +55,24 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
           if (e.target === e.currentTarget) dialogRef.current?.close();
         }}
       >
-        <button
-          type="button"
-          className="icon-button lightbox__close"
-          aria-label="Close photo"
+        <IconButton
+          className="lightbox__close"
+          label="Close photo"
+          shortcut="Esc"
           onClick={() => dialogRef.current?.close()}
-        >
-          <X size={22} weight="bold" aria-hidden="true" />
-        </button>
+          icon={<X size={22} weight="bold" aria-hidden="true" />}
+        />
         {active && (
           // A plain <img>: the lightbox shows the file at its own size.
           // eslint-disable-next-line @next/next/no-img-element
-          <img className="lightbox__img" src={active.src} alt={active.alt} width={active.width} height={active.height} />
+          <img
+            className="lightbox__img"
+            src={active.src}
+            alt={active.alt}
+            width={active.width}
+            height={active.height}
+            style={{ "--ratio": active.width / active.height } as React.CSSProperties}
+          />
         )}
       </dialog>
     </section>

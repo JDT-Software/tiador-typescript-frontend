@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { Red_Hat_Display } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SITE } from "@/lib/site";
 import { localBusinessJsonLd } from "@/lib/structuredData";
 
-// The site's one typeface, carried over from the old site. Self-hosted by
-// next/font, so there's no render-blocking request to a font CDN.
-const redHat = Red_Hat_Display({
+// One family (see .ux-profile.md): Inter Tight for display, text and the
+// small uppercase labels. Self-hosted by next/font, no font CDN request.
+const sans = Inter_Tight({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500"],
   variable: "--font-sans",
 });
 
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-ZA" className={redHat.variable}>
+    <html lang="en-ZA" className={sans.variable}>
       <body>
         <script
           type="application/ld+json"
@@ -61,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd()) }}
         />
         <a href="#top" className="skip-link">
-          Skip to content
+          Skip to main content
         </a>
         <Header />
         {children}

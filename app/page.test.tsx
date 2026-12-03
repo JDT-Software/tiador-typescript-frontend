@@ -15,7 +15,8 @@ describe("HomePage", () => {
 
   it("lists every service", () => {
     render(<HomePage />);
-    const list = screen.getAllByRole("list")[0];
+    const section = screen.getByRole("region", { name: /drilling, testing/i });
+    const list = within(section).getAllByRole("list")[0];
     expect(within(list).getAllByRole("heading", { level: 3 })).toHaveLength(SERVICES.length);
   });
 
@@ -27,7 +28,11 @@ describe("HomePage", () => {
   it("offers a call and a WhatsApp link for each contact", () => {
     render(<HomePage />);
     expect(screen.getByRole("link", { name: "Call Kobus" })).toHaveAttribute("href", "tel:+27824335183");
-    expect(screen.getAllByRole("link", { name: /message on whatsapp/i })).toHaveLength(2);
+    expect(screen.getByRole("link", { name: "Message Kobus on WhatsApp" })).toHaveAttribute(
+      "href",
+      expect.stringMatching(/^https:\/\/wa\.me\/27824335183\?text=Hi%20Kobus/),
+    );
+    expect(screen.getAllByRole("link", { name: /^message \w+ on whatsapp$/i })).toHaveLength(2);
   });
 });
 

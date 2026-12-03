@@ -1,57 +1,51 @@
-import { EnvelopeSimple, MapPin, Phone, WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
-import { CONTACTS, SITE, formatPhone, telHref, whatsAppHref } from "@/lib/site";
+import { ArrowUpRight, WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
+import { CONTACTS, SITE, formatPhone, quoteMailtoHref, quoteMessage, telHref, whatsAppHref } from "@/lib/site";
 
+/** The page's one amber brand block (.ux-profile.md): the closing call to action. */
 export function Contact() {
   return (
-    <section id="contact" className="contact" aria-labelledby="contact-title">
+    <section id="contact" className="contact field-amber" aria-labelledby="contact-title">
       <div className="container">
-        <div className="section-head">
-          <p className="section-eyebrow">Contact</p>
-          <h2 id="contact-title" className="section-title">
-            Ask for a quote
-          </h2>
-          <p className="section-lead">Call or WhatsApp us directly. We work Monday to Friday, 08:00 to 17:00.</p>
-        </div>
+        <h2 id="contact-title" className="display contact__title rule-top" data-lines>
+          <span className="row">Ask for</span>
+          <span className="row">a quote</span>
+        </h2>
 
-        <ul className="contact-grid" data-reveal-group>
+        <div className="contact__grid">
           {CONTACTS.map((person) => (
-            <li key={person.phone} className="contact-card" data-reveal-item>
-              <span className="contact-card__label">
-                <Phone size={16} weight="bold" aria-hidden="true" />
-                Phone
-              </span>
-              <span className="contact-card__name">{person.name}</span>
-              <span className="contact-card__detail">{formatPhone(person.phone)}</span>
-              <div className="contact-card__actions">
-                <a href={telHref(person.phone)} className="btn btn-primary">
+            <div key={person.phone} className="contact__col rule-top">
+              <p className="label">Phone</p>
+              <p className="contact__name">{person.name}</p>
+              <p className="contact__detail">{formatPhone(person.phone)}</p>
+              <div className="contact__actions">
+                <a href={telHref(person.phone)} className="btn btn-ink">
                   Call {person.firstName}
                 </a>
-                <a href={whatsAppHref(person.phone)} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">
-                  <WhatsappLogo size={18} weight="bold" aria-hidden="true" />
-                  Message on WhatsApp
+                <a
+                  href={whatsAppHref(person.phone, quoteMessage(person.firstName))}
+                  className="btn btn-ink-outline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <WhatsappLogo size={16} weight="bold" aria-hidden="true" />
+                  <span className="icon-label">Message {person.firstName} on WhatsApp</span>
                 </a>
               </div>
-            </li>
+            </div>
           ))}
 
-          <li className="contact-card" data-reveal-item>
-            <span className="contact-card__label">
-              <EnvelopeSimple size={16} weight="bold" aria-hidden="true" />
-              Email
-            </span>
-            <span className="contact-card__detail">{SITE.email}</span>
-            <span className="contact-card__label" style={{ marginTop: 14 }}>
-              <MapPin size={16} weight="bold" aria-hidden="true" />
-              Location
-            </span>
-            <span className="contact-card__detail">{SITE.location}</span>
-            <div className="contact-card__actions">
-              <a href={`mailto:${SITE.email}`} className="btn btn-ghost">
-                Email us
-              </a>
-            </div>
-          </li>
-        </ul>
+          <div className="contact__col rule-top">
+            <p className="label">Hours</p>
+            <p className="contact__detail">Monday to Friday, 08:00 to 17:00</p>
+            <p className="label contact__sublabel">Where</p>
+            <p className="contact__detail">{SITE.location}</p>
+            <p className="label contact__sublabel">Email</p>
+            <a href={quoteMailtoHref()} className="contact__link">
+              <span className="icon-label">Email {SITE.email}</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

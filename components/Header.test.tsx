@@ -39,6 +39,16 @@ describe("Header on a phone", () => {
     expect(toggle).toHaveFocus();
   });
 
+  it("keeps Tab inside the open drawer", async () => {
+    render(<Header />);
+    await userEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    screen.getByRole("link", { name: "Get a quote" }).focus();
+    await userEvent.tab();
+    expect(screen.getByRole("button", { name: "Close menu" })).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    expect(screen.getByRole("link", { name: "Get a quote" })).toHaveFocus();
+  });
+
   it("closes when a link is chosen", async () => {
     render(<Header />);
     await userEvent.click(screen.getByRole("button", { name: "Open menu" }));
@@ -53,7 +63,7 @@ describe("Header on desktop", () => {
   it("shows the nav links and quote button without a drawer", () => {
     render(<Header />);
     expect(document.getElementById("site-nav")).not.toHaveAttribute("inert");
-    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "#contact");
-    expect(screen.getByRole("link", { name: "Get a quote" })).toHaveAttribute("href", "#contact");
+    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/#contact");
+    expect(screen.getByRole("link", { name: "Get a quote" })).toHaveAttribute("href", "/#contact");
   });
 });

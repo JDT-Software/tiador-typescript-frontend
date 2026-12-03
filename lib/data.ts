@@ -114,3 +114,14 @@ export const GALLERY: GalleryImage[] = [
   { src: "/images/gallery/project-2.jpg", alt: "Water borehole drilling in Limpopo", width: 1200, height: 1600 },
   { src: "/images/gallery/project-3.jpg", alt: "Commercial borehole drilling equipment", width: 1600, height: 900 },
 ];
+
+/** The order a typical job runs in. Each step maps to a service above. */
+export type ProcessStep = { title: string; text: string };
+
+export const PROCESS: ProcessStep[] = [
+  { title: "Survey", text: "A geological and geophysical survey shows where the water is before we drill." },
+  { title: "Drill", text: "Our rigs drill the borehole, at home, on the farm or in town, with minimal disruption." },
+  { title: "Test", text: "We test the water quality and yield, so you know what you have and that it's safe." },
+  { title: "Equip", text: "Pump, tank and pressure system installed, then maintained for years after." },
+];
+
