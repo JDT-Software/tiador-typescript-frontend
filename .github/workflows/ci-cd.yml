@@ -31,7 +31,8 @@ jobs:
         with:
           path: out/
 
-  # GitHub Pages serves out/ at tiador.co.za (public/CNAME sets the domain).
+  # GitHub Pages serves out/ at tiador.co.za. With an Actions deploy the domain
+  # is set in Settings > Pages > Custom domain (public/CNAME is kept to match).
   # Repo setting needed once: Settings > Pages > Source = GitHub Actions.
   deploy:
     needs: build-test

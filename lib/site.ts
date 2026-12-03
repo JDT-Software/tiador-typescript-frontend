@@ -1,7 +1,7 @@
 /** Business details used by the page, the metadata and the structured data. */
 export const SITE = {
   name: "Tiador",
-  url: "https://www.tiador.co.za",
+  url: "https://tiador.co.za", // primary domain; GitHub Pages redirects www here
   email: "tiador126@gmail.com",
   location: "Mokopane, Limpopo, South Africa",
   geo: { latitude: -24.192, longitude: 29.0072 },
